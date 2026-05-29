@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Rana 🐸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a2a14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* pond ripples bg */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 80%, #0d3b1e 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 20% 60%, #061a0c 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 40%, #071f10 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    /* floating lily pads */
+    .lily {
+      position: fixed;
+      border-radius: 50%;
+      background: #1a5e2a;
+      opacity: .35;
+      animation: lilyFloat var(--d, 8s) var(--dl, 0s) ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    .lily::after {
+      content: '';
+      position: absolute;
+      top: 30%; left: 45%;
+      width: 10%; height: 48%;
+      background: #0a2a14;
+      border-radius: 0 0 50% 50%;
+    }
+    @keyframes lilyFloat {
+      from { transform: translate(0,0) rotate(-3deg); }
+      to   { transform: translate(var(--tx,8px), var(--ty,6px)) rotate(3deg); }
+    }
+
+    /* card */
+    #card {
+      position: relative; z-index: 10;
+      background: #112e18;
+      border: 2.5px solid #2e7d3f;
+      border-radius: 22px;
+      padding: 36px 30px 30px;
+      width: min(420px, 92vw);
+      box-shadow:
+        0 0 0 6px #0a2214,
+        0 0 0 8px #1a5e2a55,
+        0 30px 60px rgba(0,0,0,.6);
+      text-align: center;
+    }
+
+    /* title */
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(.75rem, 3vw, 1rem);
+      color: #6dff8a;
+      line-height: 1.7;
+      margin-bottom: 6px;
+      text-shadow: 0 0 12px #3dff5a88;
+    }
+    h1 span { color: #fff; }
+
+    /* message */
+    .msg {
+      font-size: clamp(.95rem, 2.5vw, 1.05rem);
+      color: #b8f0c0;
+      line-height: 1.75;
+      margin: 18px 0;
+      font-weight: 700;
+    }
+
+    /* code block */
+    .code {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(.55rem, 1.8vw, .68rem);
+      background: #061409;
+      border: 1px solid #2e7d3f;
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #6dff8a;
+      text-align: left;
+      line-height: 2;
+      margin: 16px 0;
+    }
+    .code .kw  { color: #ff9f4a; }
+    .code .fn  { color: #69b8ff; }
+    .code .str { color: #f7c948; }
+
+    /* divider */
+    .dots {
+      letter-spacing: 6px; color: #2e7d3f;
+      font-size: 1.2rem; margin: 4px 0;
+    }
+
+    /* ── FROG ── */
+    #frog-wrap {
+      position: relative;
+      margin: 22px auto 8px;
+      width: 140px; height: 140px;
+    }
+
+    /* speech bubble */
+    #bubble {
+      position: absolute;
+      top: -44px; left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: .45rem;
+      color: #0a2a14;
+      white-space: nowrap;
+      line-height: 1.7;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      animation: bubblePop .4s .2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    #bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px; left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent;
+      border-top-color: #fff;
+      border-bottom: 0;
+    }
+    @keyframes bubblePop {
+      from { opacity:0; transform: translateX(-50%) scale(.5); }
+      to   { opacity:1; transform: translateX(-50%) scale(1); }
+    }
+
+    /* frog body */
+    .frog {
+      position: relative; width: 140px; height: 120px;
+      animation: hop 2.8s ease-in-out infinite;
+    }
+    @keyframes hop {
+      0%,45%,100% { transform: translateY(0); }
+      20%          { transform: translateY(-14px) scaleX(1.06) scaleY(.94); }
+      25%          { transform: translateY(-18px) scaleX(.96) scaleY(1.05); }
+      35%          { transform: translateY(-4px); }
+    }
+
+    /* body */
+    .f-body {
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 80px;
+      background: #3dbf5a;
+      border-radius: 50% 50% 40% 40%;
+      border-bottom: 4px solid #2a9940;
+    }
+    /* belly */
+    .f-belly {
+      position: absolute;
+      bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 64px; height: 50px;
+      background: #a8f0b2;
+      border-radius: 50%;
+    }
+    /* hat */
+    .f-hat {
+      position: absolute;
+      bottom: 75px; left: 50%; transform: translateX(-50%);
+      z-index: 4;
+    }
+    .f-hat-cone {
+      width: 0; height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 44px solid #ff5c8a;
+      margin: 0 auto;
+      filter: drop-shadow(0 -2px 4px rgba(0,0,0,.2));
+    }
+    .f-hat-band {
+      height: 10px; width: 40px;
+      background: #ff8fb0;
+      border-radius: 3px;
+      margin-top: -2px;
+    }
+    .f-hat-ball {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #fff;
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    }
+    /* eyes */
+    .f-eyes {
+      position: absolute;
+      bottom: 64px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 18px; z-index: 3;
+    }
+    .f-eye-dome {
+      width: 30px; height: 22px;
+      background: #4fd46e;
+      border-radius: 50% 50% 30% 30%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .f-eye-ball {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #1a1a1a;
+      position: relative;
+      animation: blink 3.5s ease-in-out infinite;
+    }
+    .f-eye-ball::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    @keyframes blink {
+      0%,92%,100% { transform: scaleY(1); }
+      96%          { transform: scaleY(.08); }
+    }
+    /* mouth */
+    .f-mouth {
+      position: absolute;
+      bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: 50px; height: 22px;
+      border-bottom: 4px solid #1a7a2a;
+      border-radius: 0 0 50% 50%;
+    }
+    /* legs */
+    .f-leg {
+      position: absolute;
+      bottom: -10px;
+      width: 30px; height: 18px;
+      background: #3dbf5a;
+      border-radius: 40% 40% 50% 50%;
+    }
+    .f-leg.left  { left: 4px; transform: rotate(12deg); }
+    .f-leg.right { right: 4px; transform: rotate(-12deg); }
+    .f-leg::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      width: 38px; height: 12px;
+      background: #3dbf5a;
+      border-radius: 50%;
+    }
+    .f-leg.left::after  { left: -4px; }
+    .f-leg.right::after { right: -4px; }
+
+    /* arms */
+    .f-arm {
+      position: absolute;
+      bottom: 22px;
+      width: 24px; height: 14px;
+      background: #3dbf5a;
+      border-radius: 50%;
+    }
+    .f-arm.left  { left: -12px; transform: rotate(25deg); }
+    .f-arm.right { right: -12px; transform: rotate(-25deg); }
+
+    /* confetti dots */
+    .speck {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none; z-index: 20;
+      animation: speckFall var(--d,4s) var(--dl,0s) linear infinite;
+      opacity: 0;
+    }
+    @keyframes speckFall {
+      0%   { top:-10px; opacity:0; transform: translateX(0) rotate(0deg); }
+      10%  { opacity:1; }
+      90%  { opacity:.8; }
+      100% { top:105vh; opacity:0; transform: translateX(var(--dx,0px)) rotate(540deg); }
+    }
+
+    /* bottom note */
+    .note {
+      font-size: .75rem;
+      color: #4a9e5c;
+      margin-top: 14px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- lily pads -->
+  <div class="lily" style="width:120px;height:120px;bottom:8%;left:5%;--d:9s;--tx:12px;--ty:8px;"></div>
+  <div class="lily" style="width:80px;height:80px;bottom:15%;right:8%;--d:7s;--dl:2s;--tx:-10px;--ty:5px;"></div>
+  <div class="lily" style="width:60px;height:60px;top:10%;left:12%;--d:11s;--dl:1s;--tx:6px;--ty:10px;"></div>
+  <div class="lily" style="width:100px;height:100px;top:5%;right:5%;--d:8s;--dl:3s;--tx:-8px;--ty:6px;"></div>
+
+  <div id="card">
+    <h1>🎉 HAPPY BIRTHDAY<br><span>RANA</span> 🎉</h1>
+
+    <div class="dots">· · · · · · ·</div>
+
+    <div class="msg">
+      ok so i don't really know how to write birthday card messages but i am giving this a shot.
+    </div>
+
+    <div class="msg" style="font-size:clamp(1.1rem,3vw,1.25rem); color:#6dff8a;">
+      i bet this is the most unique birthday card you will ever receive.
+    </div>
+
+    <div class="code">
+<span class="kw">if</span> (birthday === <span class="str">true</span>) {<br>
+&nbsp;&nbsp;<span class="fn">be_happy</span>()<br>
+}
+    </div>
+
+    <!-- frog -->
+    <div id="frog-wrap">
+      <div id="bubble">🐸 happy birthday!! 🎉</div>
+      <div class="frog">
+        <div class="f-hat">
+          <div class="f-hat-cone"><div class="f-hat-ball"></div></div>
+          <div class="f-hat-band"></div>
+        </div>
+        <div class="f-eyes">
+          <div class="f-eye-dome"><div class="f-eye-ball"></div></div>
+          <div class="f-eye-dome"><div class="f-eye-ball"></div></div>
+        </div>
+        <div class="f-body">
+          <div class="f-belly"></div>
+          <div class="f-mouth"></div>
+          <div class="f-arm left"></div>
+          <div class="f-arm right"></div>
+          <div class="f-leg left"></div>
+          <div class="f-leg right"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="msg" style="margin-top:10px;">
+      i know you like frogs so enjoy this cool digital frog. 🐸
+    </div>
+
+    <div class="note">p.s. you're going to crush those exams 💚</div>
+  </div>
+
+  <script>
+    const cols = ['#6dff8a','#f7c948','#ff8fb0','#69b8ff','#ffffff','#3dbf5a'];
+    for (let i = 0; i < 35; i++) {
+      const el = document.createElement('div');
+      el.className = 'speck';
+      const sz = 4 + Math.random() * 7;
+      el.style.cssText = `
+        width:${sz}px;height:${sz}px;
+        left:${Math.random()*100}vw;
+        background:${cols[Math.floor(Math.random()*cols.length)]};
+        --d:${4+Math.random()*5}s;
+        --dl:${Math.random()*5}s;
+        --dx:${(Math.random()-.5)*120}px;
+        border-radius:${Math.random()>.5?'50%':'3px'};
+      `;
+      document.body.appendChild(el);
+    }
+  </script>
+</body>
+</html>
